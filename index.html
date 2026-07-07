@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despesas e Receitas Operacionais</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#071d3a;
+  color:#fff;
+}
+
+.bloqueio{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#001b3d,#004aad);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  padding:20px;
+}
+
+.card-bloqueio{
+  background:#fff;
+  color:#111;
+  width:100%;
+  max-width:420px;
+  border-radius:22px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.card-bloqueio h1{
+  color:#003b88;
+  font-size:24px;
+  margin:0;
+}
+
+.card-bloqueio h2{
+  color:#c40000;
+  font-size:20px;
+  margin:8px 0;
+}
+
+.card-bloqueio h3{
+  background:#ffdd57;
+  color:#111;
+  padding:10px;
+  border-radius:12px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border-radius:12px;
+  border:2px solid #ccc;
+  font-size:17px;
+}
+
+button{
+  border:none;
+  border-radius:14px;
+  padding:14px 18px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-liberar{
+  width:100%;
+  background:#0a8f3c;
+  color:white;
+  margin-top:10px;
+}
+
+.app{
+  max-width:480px;
+  margin:auto;
+  padding:15px;
+}
+
+.header{
+  background:linear-gradient(135deg,#001f4d,#004aad);
+  text-align:center;
+  padding:20px 12px;
+  border-radius:0 0 22px 22px;
+  margin-bottom:15px;
+}
+
+.header h1{
+  font-size:22px;
+  margin:0;
+}
+
+.header h2{
+  font-size:18px;
+  color:#ffdd57;
+  margin:8px 0 0;
+}
+
+.tela{
+  display:none;
+  background:#fff;
+  color:#111;
+  border-radius:20px;
+  padding:20px;
+  min-height:520px;
+  box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+.tela.ativa{
+  display:block;
+}
+
+.tela h3{
+  background:#004aad;
+  color:#fff;
+  padding:12px;
+  border-radius:14px;
+  text-align:center;
+  font-size:21px;
+  margin-top:0;
+}
+
+.tela h4{
+  color:#004aad;
+  font-size:18px;
+  border-left:6px solid #ffdd57;
+  padding-left:8px;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+  text-align:justify;
+}
+
+ul{
+  padding-left:22px;
+}
+
+li{
+  font-size:18px;
+  line-height:1.6;
+  margin-bottom:7px;
+}
+
+.contador{
+  text-align:center;
+  margin-top:15px;
+  font-weight:bold;
+  color:#004aad;
+}
+
+.nav{
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+  position:sticky;
+  bottom:0;
+  background:#071d3a;
+  padding:10px 0;
+}
+
+.nav button{
+  flex:1;
+}
+
+.voltar{background:#ffdd57;color:#111}
+.avancar{background:#0a8f3c;color:#fff}
+.reiniciar{background:#c40000;color:#fff}
+
+.footer{
+  text-align:center;
+  font-size:13px;
+  padding:18px;
+  color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bloqueio" class="bloqueio">
+  <div class="card-bloqueio">
+    <h1>CURSO DE CONTABILIDADE</h1>
+    <h2>PROFESSOR MOREIRA</h2>
+    <h3>Despesas e Receitas Operacionais</h3>
+
+    <p style="text-align:center">
+      Para acessar o material, preencha seu nome e WhatsApp e envie a confirmação.
+    </p>
+
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <input type="text" id="whatsapp" placeholder="Digite seu WhatsApp">
+
+    <button class="btn-liberar" onclick="liberar()">ENVIAR WHATSAPP E LIBERAR</button>
+  </div>
+</div>
+
+<div class="app">
+
+  <div class="header">
+    <h1>CURSO DE CONTABILIDADE</h1>
+    <h2>PROFESSOR MOREIRA</h2>
+    <p>Despesas e Receitas Operacionais</p>
+  </div>
+
+  <div class="tela ativa">
+    <h3>Despesas de Vendas</h3>
+    <p>As despesas de vendas representam os gastos relacionados com os esforços da empresa para vender, tais como promoção, colocação e distribuição dos produtos, bem como os riscos assumidos por vendas a prazo.</p>
+    <h4>Exemplos</h4>
+    <ul>
+      <li>Marketing</li>
+      <li>Distribuição</li>
+      <li>Pessoal da área de vendas</li>
+      <li>Comissões sobre vendas</li>
+      <li>Propaganda e publicidade</li>
+      <li>Garantia de produtos vendidos</li>
+      <li>Perdas estimadas em créditos de liquidação duvidosa</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Despesas Administrativas</h3>
+    <p>As despesas administrativas representam os gastos incorridos, pagos ou não, necessários para direção ou gestão da empresa.</p>
+    <ul>
+      <li>Honorários da administração</li>
+      <li>Salários do pessoal administrativo</li>
+      <li>Encargos do pessoal administrativo</li>
+      <li>Despesas legais e judiciais</li>
+      <li>Material de escritório</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Despesas Financeiras</h3>
+    <p>As despesas financeiras englobam gastos decorrentes de operações financeiras da empresa.</p>
+    <ul>
+      <li>Juros de empréstimos</li>
+      <li>Juros de financiamentos</li>
+      <li>Descontos de títulos</li>
+      <li>Descontos concedidos</li>
+      <li>Comissões e despesas bancárias</li>
+      <li>Variação monetária de obrigações</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Receitas Financeiras</h3>
+    <ul>
+      <li>Descontos obtidos</li>
+      <li>Juros recebidos ou auferidos</li>
+      <li>Receitas de títulos vinculados ao sistema financeiro</li>
+      <li>Receitas sobre investimentos temporários</li>
+      <li>Prêmio de resgate de títulos e debêntures</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Outras Receitas e Despesas Operacionais</h3>
+    <h4>Ganhos e perdas de capital no imobilizado</h4>
+    <ul>
+      <li>Ganhos na alienação de imobilizado</li>
+      <li>Perdas na alienação de imobilizado</li>
+      <li>Baixa de imobilizado</li>
+      <li>Valor líquido de bens baixados</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Despesas com Pessoal</h3>
+    <ul>
+      <li>Salários e ordenados</li>
+      <li>Gratificações</li>
+      <li>Férias</li>
+      <li>13º salário</li>
+      <li>INSS</li>
+      <li>FGTS</li>
+      <li>Indenizações</li>
+      <li>Assistência médica e social</li>
+      <li>Seguro de vida em grupo</li>
+      <li>Seguro de acidentes do trabalho</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Ocupação</h3>
+    <ul>
+      <li>Aluguéis</li>
+      <li>Condomínios</li>
+      <li>Depreciações</li>
+      <li>Amortizações</li>
+      <li>Manutenção e reparos</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Utilidades e Serviços</h3>
+    <ul>
+      <li>Energia elétrica</li>
+      <li>Água e esgoto</li>
+      <li>Telefone</li>
+      <li>Internet</li>
+      <li>Correios e malotes</li>
+      <li>Seguros</li>
+      <li>Transporte de pessoal</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Honorários</h3>
+    <ul>
+      <li>Diretoria</li>
+      <li>Conselho de administração</li>
+      <li>Conselho fiscal</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Despesas Gerais</h3>
+    <ul>
+      <li>Viagens e representações</li>
+      <li>Material de escritório</li>
+      <li>Materiais auxiliares e de consumo</li>
+      <li>Higiene e limpeza</li>
+      <li>Copa, cozinha e refeitório</li>
+      <li>Conduções e lanches</li>
+      <li>Revistas e publicações</li>
+      <li>Donativos e contribuições</li>
+      <li>Legais e judiciais</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Serviços Profissionais Contratados</h3>
+    <ul>
+      <li>Auditoria</li>
+      <li>Consultoria</li>
+      <li>Recrutamento e seleção</li>
+      <li>Segurança e vigilância</li>
+      <li>Treinamento de pessoal</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Tributos e Contribuições</h3>
+    <ul>
+      <li>ITR</li>
+      <li>IPTU</li>
+      <li>IPVA</li>
+      <li>Taxas municipais e estaduais</li>
+      <li>Contribuição social</li>
+      <li>PIS</li>
+      <li>PASEP</li>
+      <li>COFINS</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Despesas com Provisões</h3>
+    <ul>
+      <li>Provisão para perdas diversas</li>
+      <li>Provisões fiscais, previdenciárias, trabalhistas e cíveis</li>
+      <li>Provisão para benefícios a empregados</li>
+      <li>Provisão para redução ao valor recuperável</li>
+      <li>Perdas estimadas nos estoques</li>
+    </ul>
+  </div>
+
+  <div class="tela">
+    <h3>Reversão de Provisões</h3>
+    <ul>
+      <li>Reversão de provisão para perdas diversas</li>
+      <li>Reversão de provisões fiscais, previdenciárias, trabalhistas e cíveis</li>
+      <li>Reversão de provisão para benefícios a empregados</li>
+      <li>Reversão de provisão para redução ao valor recuperável</li>
+      <li>Reversão de perdas estimadas nos estoques</li>
+    </ul>
+  </div>
+
+  <div class="contador" id="contador"></div>
+
+  <div class="nav">
+    <button class="voltar" onclick="voltar()">⬅ Voltar</button>
+    <button class="reiniciar" onclick="reiniciar()">🔄 Reiniciar</button>
+    <button class="avancar" onclick="avancar()">Avançar ➡</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  Curso de Contabilidade Professor Moreira<br>
+  WhatsApp: 61 98532-3574
+</div>
+
+<script>
+let telaAtual = 0;
+const telas = document.querySelectorAll(".tela");
+const contador = document.getElementById("contador");
+
+function mostrarTela(){
+  telas.forEach((tela, index) => {
+    tela.classList.toggle("ativa", index === telaAtual);
+  });
+  contador.innerHTML = "Tela " + (telaAtual + 1) + " de " + telas.length;
+}
+
+function avancar(){
+  if(telaAtual < telas.length - 1){
+    telaAtual++;
+    mostrarTela();
+    window.scrollTo(0,0);
+  }
+}
+
+function voltar(){
+  if(telaAtual > 0){
+    telaAtual--;
+    mostrarTela();
+    window.scrollTo(0,0);
+  }
+}
+
+function reiniciar(){
+  telaAtual = 0;
+  mostrarTela();
+  window.scrollTo(0,0);
+}
+
+function liberar(){
+  const nome = document.getElementById("nome").value.trim();
+  const whatsapp = document.getElementById("whatsapp").value.trim();
+
+  if(nome === "" || whatsapp === ""){
+    alert("Preencha o nome e o WhatsApp para liberar o material.");
+    return;
+  }
+
+  const numeroProfessor = "5561985323574";
+  const mensagem = encodeURIComponent(
+    "Olá, Professor Moreira! Meu nome é " + nome +
+    " e meu WhatsApp é " + whatsapp +
+    ". Estou acessando o material: Despesas e Receitas Operacionais."
+  );
+
+  window.open("https://wa.me/" + numeroProfessor + "?text=" + mensagem, "_blank");
+
+  document.getElementById("bloqueio").style.display = "none";
+}
+
+mostrarTela();
+</script>
+
+</body>
+</html>
